@@ -1,4 +1,4 @@
-# RDF Plugin for vatSys
+# RDF
 
 Radio Direction Finder for vatSys. When a pilot transmits on a frequency you are receiving (RX), the plugin draws a circle around that aircraft on the ASD. If the aircraft is outside the displayed area, it draws a line from the display centre towards it and shows the callsign at the display edge. The VSCS (voice) window also gets a **LAST TX** line showing the last stations received and their frequencies.
 
@@ -120,8 +120,8 @@ GitHub Actions builds every push and pull request. Every push to `main` (a merge
 
 ## Credits
 
-- Original EuroScope RDF plugin: Claus Hemberg Joergensen - https://github.com/chembergj/RDF
-- LAST TX logic modelled on the AFV standalone client - https://github.com/lpxlpx7/afv-recovered-source
+- Original EuroScope RDF plugin: Claus Hemberg Joergensen, https://github.com/chembergj/RDF
+- LAST TX logic modelled on the AFV standalone client: https://github.com/lpxlpx7/afv-recovered-source
 - vatSys SDK: https://virtualairtrafficsystem.com/docs/sdk/
 
 ## License
