@@ -132,6 +132,6 @@ jobs:
             gh release upload $tag $env:PACKAGE --clobber
           } else {
             # Creates the tag on this commit when it does not exist yet (the main-branch case).
-            gh release create $tag $env:PACKAGE --target $env:GITHUB_SHA --title "RDF Plugin for vatSys $tag" --generate-notes
+            gh release create $tag $env:PACKAGE --target $env:GITHUB_SHA --title "RDF $tag" --generate-notes
           }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
