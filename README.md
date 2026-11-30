@@ -1,6 +1,6 @@
 # RDF
 
-Radio Direction Finder for vatSys. When a pilot transmits on a frequency you are receiving (RX), the plugin draws a circle around that aircraft on the ASD. If the aircraft is outside the displayed area, it draws a line from the display centre towards it and shows the callsign at the display edge. The VSCS (voice) window also gets a **LAST TX** line showing the last stations received and their frequencies.
+Radio Direction Finder for vatSys. When a pilot transmits on a frequency you are receiving (RX), the plugin draws a circle around that aircraft on the ASD. If the aircraft is outside the displayed area, it draws a line from the display centre towards it and shows the callsign at the display edge. The VSCS (voice) window also gets a LAST TX line showing the last stations received and their frequencies.
 
 Ported from the EuroScope plugin [chembergj/RDF](https://github.com/chembergj/RDF). vatSys has its own AFV client, so the plugin reads `Audio.VSCSFrequencies[].ReceivingCallsigns` directly. No AFV Standalone Client or bridge is needed.
 
@@ -17,7 +17,7 @@ Ported from the EuroScope plugin [chembergj/RDF](https://github.com/chembergj/RD
 - Works on every ASD window and on the ASMGCS (ground) display
 - Optional: recolour the track and label of transmitting aircraft (`SelectASDTrackColour`)
 - Optional: keep the last transmission highlighted for N seconds
-- Audio Settings: a **VHF effects** toggle to turn off the simulated VHF radio sound on received voice
+- Audio Settings: a VHF effects toggle to turn off the simulated VHF radio sound on received voice
 - Optional label item `RDF`: add an item with `Type="RDF"` to the profile's `Labels.xml` to show a bordered `RX` while the aircraft is transmitting
 
 ### LAST TX line
@@ -26,21 +26,21 @@ Ported from the EuroScope plugin [chembergj/RDF](https://github.com/chembergj/RD
 LAST TX  QFA1 124.400  VOZ2 128.000  JST3 124.400
 ```
 
-A single line of text at the bottom of the VSCS window, next to the page scroll bar. The frequency buttons and pages are not changed, so it stays tidy however many frequencies are set up.
+A single line of text at the bottom of the VSCS window, next to the page scroll bar. The frequency buttons and pages are not changed, so the layout is the same however many frequencies are set up.
 
 It follows the AFV standalone client's "Last Received" / "Last Freq" logic. When a station starts transmitting on an RX frequency, it becomes the last station and the frequency it was heard on is recorded. The value stays until another station transmits.
 
 Stations that start while another station is still talking (simultaneous transmissions) are added to the same entry, in the order they started, each with the frequency it was heard on. A station that starts after silence begins a new entry. A station that is still talking is backed with the VSCS receiving colour, like its frequency button.
 
-When the page scroll bar is shown there is less room: the title shortens to `TX`, the first speaker is always shown and the others are counted as `+N`. The line can be turned off with **Settings → RDF → Show LAST TX in VSCS**.
+When the page scroll bar is shown there is less room: the title shortens to `TX`, the first speaker is always shown and the others are counted as `+N`. The line can be turned off with Settings → RDF → Show LAST TX in VSCS.
 
 ## Installation
 
 The plugin is a single file, `vatSys.RDFPlugin.dll` (Harmony is embedded). Put it in either location:
 
-1. **Main directory** (all profiles):
+1. Main directory (all profiles):
    `<vatSys>\bin\Plugins\vatSys.RDFPlugin.dll`
-2. **Profile directory** (that profile only):
+2. Profile directory (that profile only):
    `Documents\vatSys Files\Profiles\<Profile>\Plugins\vatSys.RDFPlugin.dll`
 
 vatSys scans both `Plugins` folders recursively, so a subfolder such as `Plugins\RDF\` also works. If the DLL is in both places, vatSys loads it once, and the profile copy wins.
@@ -49,7 +49,7 @@ Restart vatSys. `RDF` appears in the plugin list in the *About* window.
 
 ## Usage and settings
 
-Main menu **Settings → RDF**:
+Main menu Settings → RDF:
 
 - **Enabled**: turn the ASD highlighting on or off
 - **Show LAST TX in VSCS**: show or hide the LAST TX line (also in the settings window, saved as `ShowLastTx`)
@@ -60,7 +60,7 @@ The settings window is a native vatSys window (vatSys `BaseForm` and controls, p
 
 ### VHF effects
 
-The plugin adds a toggle to the **Emulation** box of the vatSys **Audio Settings** window, in the empty space left of the VHF preset label (`VHFEmulation2`). Ticked (default) is normal vatSys behaviour. Unticked turns off the AFV client's radio simulation for received voice: the VHF band-pass filter, white noise and crackle. The AFV client has one switch for this, so the HF noise of **Realistic HF** is turned off too. The setting is saved as `VhfEffects` and applied again whenever vatSys restarts its audio.
+The plugin adds a toggle to the Emulation box of the vatSys Audio Settings window, in the empty space left of the VHF preset label (`VHFEmulation2`). Ticked (default) is normal vatSys behaviour. Unticked turns off the AFV client's radio simulation for received voice: the VHF band-pass filter, white noise and crackle. The AFV client has one switch for this, so the HF noise of Realistic HF is turned off too. The setting is saved as `VhfEffects` and applied again whenever vatSys restarts its audio.
 
 ### Test mode (hidden)
 
@@ -94,7 +94,7 @@ Settings are stored in `RDFPlugin.xml` next to the DLL. If that folder is not wr
 </RDF>
 ```
 
-> The recall (show the last transmitting aircraft again, like the middle mouse button in the EuroScope RDF plugin) is off by default. To use it, click **HOLD TO RECALL** in the settings and press a key or mouse button; **CLEAR** turns it off again. The key has to be held for the **recall hold delay** (400 ms by default), so short presses, such as normal middle-clicks on vatSys tracks and label items, do not bring back old rings. If you pick the middle button and also pan with it in the Drag and Zoom plugin, a long pan still triggers the recall.
+> The recall (show the last transmitting aircraft again, like the middle mouse button in the EuroScope RDF plugin) is off by default. To use it, click HOLD TO RECALL in the settings and press a key or mouse button; CLEAR turns it off again. The key has to be held for the recall hold delay (400 ms by default), so short presses, such as normal middle-clicks on vatSys tracks and label items, do not bring back old rings. If you pick the middle button and also pan with it in the Drag and Zoom plugin, a long pan still triggers the recall.
 
 ## How it works
 
@@ -116,7 +116,7 @@ Output: `RDFPlugin/bin/Release/vatSys.RDFPlugin.dll`. If vatSys is not installed
 
 ### Releases
 
-GitHub Actions builds every push and pull request. Every push to `main` (a merged PR) is also released: the patch number of the latest `v*` tag goes up by one (for example `v1.2.0` -> `v1.2.1`), and the workflow tags the commit and publishes `RDF-Plugin-vX.Y.Z.zip` with generated notes. To release a bigger step, raise `<Version>` in `RDFPlugin.csproj` (a higher csproj version wins), run the **Build** workflow by hand with `minor` or `major`, or push a `v*` tag. Put `[skip release]` in the commit message to merge without releasing.
+GitHub Actions builds every push and pull request. Every push to `main` (a merged PR) is also released: the patch number of the latest `v*` tag goes up by one (for example `v1.2.0` -> `v1.2.1`), and the workflow tags the commit and publishes `RDF-Plugin-vX.Y.Z.zip` with generated notes. To release a bigger step, raise `<Version>` in `RDFPlugin.csproj` (a higher csproj version wins), run the Build workflow by hand with `minor` or `major`, or push a `v*` tag. Put `[skip release]` in the commit message to merge without releasing.
 
 ## Credits
 
